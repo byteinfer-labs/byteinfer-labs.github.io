@@ -76,12 +76,12 @@
   code,pre{font-family:var(--mono)}
   .wrap{max-width:1440px;margin:0 auto;padding:0 40px}
   .top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--hair)}
-  .top .wrap{display:flex;align-items:center;gap:26px;height:56px}
+  .top .wrap{display:flex;align-items:center;justify-content:flex-end;gap:26px;height:56px}
   .top .logo{font-family:var(--mono);font-weight:700;color:var(--ink);font-size:1rem;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
   .rmark{height:1.15em;width:auto;color:var(--accent)}
   .top a.nl{font-family:var(--mono);font-size:.78rem;color:var(--ink-2)}
   .top a.nl:hover{color:var(--ink)}
-  .top .home{font-family:var(--mono);font-size:.78rem;color:var(--ink-3)}
+  .top .home{font-family:var(--mono);font-size:.78rem;color:var(--ink-3);margin-right:auto}
   .top .home:hover{color:var(--ink)}
   /* section rail: a column of dots in the left margin; the label appears on hover or when active */
   .rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
@@ -483,7 +483,6 @@
 
 <nav class="top"><div class="wrap">
   <a class="home" href="../">&larr; ByteInfer Labs</a>
-  <a class="logo" href="#hero"><img class="rmark" src="brand/rune_app-icon.svg" alt="">Rune</a>
   <a class="nl" href="whitepaper/">Whitepaper</a>
   <a class="nl" href="https://github.com/ByteInfer-Labs/rune">GitHub</a>
   <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark">
