@@ -109,5 +109,45 @@ class BrandAssets(unittest.TestCase):
         self.assertEqual(int.from_bytes(png[16:20], 'big'), 180)
 
 
+class RuneLogoBlink(unittest.TestCase):
+    LOGOS = {
+        'rune/brand/rune_full_on-dark.svg': '#F4F1EC',
+        'rune/brand/rune_small_on-dark.svg': '#F4F1EC',
+        'rune/brand/rune_full_on-light.svg': '#111111',
+        'rune/brand/rune_small_on-light.svg': '#111111',
+    }
+
+    def test_edit_pixels_and_brackets_blink_in_light_and_dark_logos(self):
+        import re
+        for name, colour in self.LOGOS.items():
+            text = (ROOT / name).read_text()
+            with self.subTest(logo=name):
+                edits = re.findall(r'<(?:rect|path) class="edit"[^>]*>', text)
+                self.assertEqual(len(edits), 7, 'three pixels and four brackets')
+                for tag in edits:
+                    self.assertIn(colour, tag)
+                self.assertIn('.edit{animation:edit-blink', text)
+                self.assertIn('@keyframes edit-blink', text)
+                self.assertIn('prefers-reduced-motion:reduce', text)
+                # Only the edit blinks: the orange letters carry no class.
+                self.assertNotRegex(text, r'class="edit"[^>]*#(?:FF5A1F|C2410C)')
+
+    def test_rune_page_shows_the_blinking_logo(self):
+        text = (ROOT / 'rune/index.html').read_text()
+        self.assertIn('src="brand/rune_full_on-light.svg"', text)
+        self.assertIn('src="brand/rune_full_on-dark.svg"', text)
+
+
+class RuneTypography(unittest.TestCase):
+    def test_rune_page_loads_the_logo_typefaces(self):
+        text = (ROOT / 'rune/index.html').read_text()
+        self.assertIn('family=Space+Grotesk', text)
+        self.assertIn('family=Inter', text)
+        self.assertIn('family=JetBrains+Mono', text)
+        self.assertIn('--disp:"Space Grotesk"', text)
+        self.assertIn('h1,h2,h3{font-family:var(--disp)}', text)
+        self.assertIn('--sans:"Inter"', text)
+
+
 if __name__ == '__main__':
     unittest.main()
