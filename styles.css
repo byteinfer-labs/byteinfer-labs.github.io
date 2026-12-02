@@ -504,3 +504,12 @@ svg .e-del{stroke:var(--del);stroke-width:1.4;stroke-dasharray:5 3;fill:none}
 .topnav-brand{white-space:nowrap}
 @media(max-width:520px){.topnav-brand{font-size:.95rem;gap:8px}.topnav-links{gap:14px}.topnav-links a{font-size:.82rem}}
 @media(max-width:440px){.topnav-brand .brand-txt{display:none}}
+
+/* brand logos: light/dark variants follow the theme toggle */
+.logo-d{display:none!important}
+:root[data-theme="dark"] .logo-l{display:none!important}
+:root[data-theme="dark"] .logo-d{display:inline-block!important}
+.brand-logo img{height:clamp(30px,3.4vw,46px);width:auto;max-width:100%;display:block}
+.topnav-logo{height:22px;width:auto;display:block}
+.blaze-logo{height:clamp(90px,13vw,150px);width:auto;max-width:80vw}
+.product-icon{height:1.15em;width:auto;margin-right:8px;vertical-align:-.2em;border-radius:22%}

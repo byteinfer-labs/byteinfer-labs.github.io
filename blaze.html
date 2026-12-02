@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="brand/blaze/blaze_app-icon_32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="brand/blaze/blaze_app-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="brand/blaze/blaze_app-icon_180.png">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="blaze-page">
@@ -22,9 +25,9 @@
 
     <!-- Nav bar -->
     <nav class="topnav">
-        <a href="index.html" class="topnav-brand">
-            <img src="flame-transparent.png" alt="" class="topnav-flame">
-            ByteInfer
+        <a href="index.html" class="topnav-brand" aria-label="ByteInfer Labs home">
+            <img class="topnav-logo logo-l" src="brand/byteinfer-labs-web_small_on-light.svg" alt="">
+            <img class="topnav-logo logo-d" src="brand/byteinfer-labs-web_small_on-dark.svg" alt="">
         </a>
         <div class="topnav-links">
             <a href="blaze.html" class="active">Blaze</a>
@@ -37,8 +40,7 @@
     <section class="blaze-hero">
         <div class="blaze-hero-content">
             <div class="blaze-hero-title">
-                <img src="flame-transparent.png" alt="" class="blaze-hero-flame">
-                <h1>Blaze <span class="blaze-badge">SDK</span></h1>
+                <h1><img class="blaze-logo logo-l" src="brand/blaze/blaze_small_on-light.svg" alt="Blaze"><img class="blaze-logo logo-d" src="brand/blaze/blaze_small_on-dark.svg" alt="Blaze"> <span class="blaze-badge">SDK</span></h1>
             </div>
             <p class="blaze-hero-sub">A DSL compiler for high-performance ML kernels.</p>
             <p class="blaze-hero-desc">Write plain scalar loops — no intrinsics, no CUDA, no shader code.<br>The compiler turns them into hardware-optimized kernels across every backend.</p>

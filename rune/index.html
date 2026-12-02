@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJ1bmUiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjQzI1NTFBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEuNSAxMi4yKSBzY2FsZSgwLjM0MTMpIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNyA0NEw1NyA1OUwxNyA3NCIvPjwvZz48ZyBmaWxsPSIjRkZGRkZGIj48Y2lyY2xlIGN4PSIxNyIgY3k9IjQ0IiByPSIxMC41Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSI3NCIgcj0iMTAuNSIvPjxjaXJjbGUgY3g9IjU3IiBjeT0iNTkiIHI9IjgiLz48L2c+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTM0IDEwSDgyTDEwOCAzNVY1OEw4NCA3OEwxMDggMTA3SDc0TDUxIDgyTDgzIDQ4TDcxIDM1SDUwWiIvPjwvZz48L3N2Zz4K">
+<link rel="icon" href="brand/rune_app-icon_32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="brand/rune_app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/rune_app-icon_180.png">
 <title>Rune: Model transformations without brittle graph scripts.</title>
 <style>:root{--bg:#FFFFFF;--card:#F5F5F7;--codebg:#1D1D1F;--ink:#1D1D1F;--ink-2:#515154;--ink-3:#86868B;
   --accent:#B4531A;--accent-2:#8E3E11;--del:#C0392B;--hair:rgba(0,0,0,.09);--hair-2:rgba(0,0,0,.18);--inline-code:rgba(0,0,0,.06);
@@ -125,6 +127,10 @@
   #hero .vl::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:3px;background:var(--accent)}
   .h1{font-size:clamp(64px,9vw,136px);line-height:.95;margin:0;letter-spacing:-.04em;color:var(--accent);font-weight:800;display:flex;align-items:center;gap:.18em}
   .hmark{height:.9em;width:auto;color:var(--accent);flex:none}
+  .hlogo img{height:clamp(130px,15vw,220px);width:auto;max-width:100%}
+  .logo-d{display:none!important}
+  :root[data-theme="dark"] .logo-l{display:none!important}
+  :root[data-theme="dark"] .logo-d{display:inline-block!important}
   .tag{font-size:clamp(28px,3vw,46px);font-weight:700;line-height:1.05;margin:22px 0 18px;letter-spacing:-.03em;color:var(--ink)}
   .sub{font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.5;color:var(--ink);max-width:56ch;margin:0;font-weight:500;overflow-wrap:break-word}
   .sub b{font-weight:700;color:var(--ink)}
@@ -477,7 +483,7 @@
 
 <nav class="top"><div class="wrap">
   <a class="home" href="../">&larr; ByteInfer Labs</a>
-  <a class="logo" href="#hero"><svg class="rmark" viewBox="0 0 120 116" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 44L57 59L17 74"/></g><g fill="currentColor"><circle cx="17" cy="44" r="10.5"/><circle cx="17" cy="74" r="10.5"/><circle cx="57" cy="59" r="8"/><path d="M34 10H82L108 35V58L84 78L108 107H74L51 82L83 48L71 35H50Z"/></g></svg>Rune</a>
+  <a class="logo" href="#hero"><img class="rmark" src="brand/rune_app-icon.svg" alt="">Rune</a>
   <a class="nl" href="whitepaper/">Whitepaper</a>
   <a class="nl" href="https://github.com/ByteInfer-Labs/rune">GitHub</a>
   <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark">
@@ -487,7 +493,7 @@
 </button>
 </div></nav>
 <nav class="rail" aria-label="Sections">
-  <div class="rhead" hidden><a class="home" href="../">&larr; ByteInfer Labs</a><a class="rlogo" href="#hero"><svg class="rmark" viewBox="0 0 120 116" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 44L57 59L17 74"/></g><g fill="currentColor"><circle cx="17" cy="44" r="10.5"/><circle cx="17" cy="74" r="10.5"/><circle cx="57" cy="59" r="8"/><path d="M34 10H82L108 35V58L84 78L108 107H74L51 82L83 48L71 35H50Z"/></g></svg>Rune</a></div>
+  <div class="rhead" hidden><a class="home" href="../">&larr; ByteInfer Labs</a><a class="rlogo" href="#hero"><img class="rmark" src="brand/rune_app-icon.svg" alt="">Rune</a></div>
   <a href="#problem"><span>Why</span></a>
   <a href="#what"><span>How it works</span></a>
   <a href="#examples"><span>Examples</span></a>
@@ -532,7 +538,7 @@
 
 <section id="hero"><div class="wrap">
   <div class="vl">
-    <h1 class="h1"><svg class="hmark" viewBox="0 0 120 116" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 44L57 59L17 74"/></g><g fill="currentColor"><circle cx="17" cy="44" r="10.5"/><circle cx="17" cy="74" r="10.5"/><circle cx="57" cy="59" r="8"/><path d="M34 10H82L108 35V58L84 78L108 107H74L51 82L83 48L71 35H50Z"/></g></svg>Rune</h1>
+    <h1 class="h1 hlogo"><img class="logo-l" src="brand/rune_full_on-light.svg" alt="Rune"><img class="logo-d" src="brand/rune_full_on-dark.svg" alt="Rune"></h1>
     <p class="tag">Model transformations without brittle graph scripts.</p>
     <p class="sub">Rune is a <b>powerful graph rewrite system</b> for ONNX, TFLite and torch.export models.</p><p class="sub">With <b>simple, auditable rules</b>, Rune finds <b>every match site</b> in the model, applies replacements, <b>verifies the result</b> against the original and provides <b>evidence</b>.</p>
     <div class="install" id="install">
