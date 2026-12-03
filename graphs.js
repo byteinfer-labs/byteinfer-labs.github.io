@@ -140,7 +140,7 @@
     return (v && v.trim()) || fb;
   }
   function markerColor(ec) {
-    if (ec === "e-new") return getVar("--accent", "#B4531A");
+    if (ec === "e-new") return getVar("--accent", "#C2410C");
     if (ec === "e-del") return getVar("--del", "#A63A29");
     if (ec === "e-dead") return getVar("--edge-dead", "#bbb");
     return getVar("--edge", "#888");

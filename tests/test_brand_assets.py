@@ -132,21 +132,101 @@ class RuneLogoBlink(unittest.TestCase):
                 # Only the edit blinks: the orange letters carry no class.
                 self.assertNotRegex(text, r'class="edit"[^>]*#(?:FF5A1F|C2410C)')
 
-    def test_rune_page_shows_the_blinking_logo(self):
-        text = (ROOT / 'rune/index.html').read_text()
-        self.assertIn('src="brand/rune_full_on-light.svg"', text)
-        self.assertIn('src="brand/rune_full_on-dark.svg"', text)
+
+class Typography(unittest.TestCase):
+    """Every page sets text in the two typefaces drawn in the logos."""
+
+    def test_pages_load_space_grotesk_and_jetbrains_mono_and_not_inter(self):
+        for name in PAGES:
+            text = (ROOT / name).read_text()
+            with self.subTest(page=name):
+                self.assertNotIn('family=Inter', text)
+                self.assertNotIn('"Inter"', text)
+                self.assertNotIn('inter-latin', text)
+                if name == 'research/index.html':
+                    self.assertIn('space-grotesk-latin-v22.woff2', text)
+                    self.assertIn('jetbrains-mono-latin-v24.woff2', text)
+                else:
+                    self.assertIn('family=Space+Grotesk', text)
+                    self.assertIn('family=JetBrains+Mono', text)
+
+    def test_shared_and_rune_stylesheets_use_space_grotesk_as_sans(self):
+        self.assertIn('--sans:"Space Grotesk"', (ROOT / 'styles.css').read_text())
+        rune = (ROOT / 'rune/index.html').read_text()
+        self.assertIn('--sans:"Space Grotesk"', rune)
+        self.assertIn('h1,h2,h3{font-family:var(--disp)}', rune)
+
+    def test_self_hosted_font_files_and_licences_exist(self):
+        fonts = ROOT / 'assets/fonts'
+        for f in ('space-grotesk-latin-v22.woff2', 'jetbrains-mono-latin-v24.woff2'):
+            with self.subTest(font=f):
+                self.assertEqual((fonts / f).read_bytes()[:4], b'wOF2')
+        self.assertTrue((fonts / 'SpaceGrotesk-OFL.txt').is_file())
+        self.assertFalse((fonts / 'inter-latin-v20.woff2').exists())
 
 
-class RuneTypography(unittest.TestCase):
-    def test_rune_page_loads_the_logo_typefaces(self):
-        text = (ROOT / 'rune/index.html').read_text()
-        self.assertIn('family=Space+Grotesk', text)
-        self.assertIn('family=Inter', text)
-        self.assertIn('family=JetBrains+Mono', text)
-        self.assertIn('--disp:"Space Grotesk"', text)
-        self.assertIn('h1,h2,h3{font-family:var(--disp)}', text)
-        self.assertIn('--sans:"Inter"', text)
+class OneOrange(unittest.TestCase):
+    """The page accent is the logos' orange, in light and dark."""
+    OLD = ('B4531A', '8E3E11', 'F5641E', 'FF7F3C', '180,83,26', '245,100,30')
+    FILES = ['styles.css', 'rune/index.html', 'graphs.js', 'script.js'] + PAGES
+
+    def test_accent_matches_logo_orange(self):
+        for name in ('styles.css', 'rune/index.html'):
+            text = (ROOT / name).read_text().replace(' ', '')
+            with self.subTest(file=name):
+                self.assertIn('--accent:#C2410C', text)
+                self.assertIn('--accent:#FF5A1F', text)
+
+    def test_old_oranges_are_gone(self):
+        for name in self.FILES:
+            text = (ROOT / name).read_text().upper().replace(' ', '')
+            for old in self.OLD:
+                with self.subTest(file=name, colour=old):
+                    self.assertNotIn(old.upper(), text)
+
+    def test_main_tagline_is_ink_so_the_logo_carries_the_colour(self):
+        import re
+        css = (ROOT / 'styles.css').read_text()
+        rule = re.search(r'\.tagline\{[^}]*\}', css).group(0)
+        self.assertIn('color:var(--ink)', rule)
+        self.assertNotIn('var(--accent)', rule)
+
+
+class RuneHero(unittest.TestCase):
+    def setUp(self):
+        self.text = (ROOT / 'rune/index.html').read_text()
+
+    def test_hero_uses_wordmark_without_the_subtitle_line(self):
+        self.assertIn('src="brand/rune_wordmark_on-light.svg"', self.text)
+        self.assertIn('src="brand/rune_wordmark_on-dark.svg"', self.text)
+        for v, grey in (('light', '#57534E'), ('dark', '#A8A29E')):
+            svg = (ROOT / f'rune/brand/rune_wordmark_on-{v}.svg').read_text()
+            with self.subTest(variant=v):
+                self.assertIn('viewBox="0 0 248.6 88.6"', svg)
+                self.assertNotIn(grey, svg)
+                self.assertEqual(svg.count('class="edit"'), 7)
+
+    def test_hero_copy_has_no_scattered_bold(self):
+        import re
+        hero = self.text[self.text.index('id="hero"'):self.text.index('id="install"')]
+        self.assertNotIn('<b>', hero)
+        sub = re.search(r'  \.sub\{[^}]*\}', self.text).group(0)
+        self.assertIn('font-size:clamp(1rem,1.15vw,1.12rem)', sub)
+
+    def test_launch_gate_keeps_text_readable(self):
+        gate = self.text[self.text.index('<!-- LAUNCH GATE -->'):]
+        gate = gate[:gate.index('</style>')]
+        self.assertNotIn('.install.soon{position:relative;opacity', gate)
+        self.assertNotIn('.soon-link{opacity', gate)
+        self.assertIn('.top a.nl,.top span.nl{', self.text)
+
+    def test_blink_runs_four_times_then_stays_on(self):
+        import glob
+        for path in glob.glob(str(ROOT / 'rune/brand/rune_*_on-*.svg')):
+            svg = Path(path).read_text()
+            with self.subTest(logo=Path(path).name):
+                self.assertIn('.edit{animation:edit-blink 1.1s steps(1) 4}', svg)
+                self.assertNotIn('infinite', svg)
 
 
 if __name__ == '__main__':

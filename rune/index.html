@@ -7,32 +7,32 @@
 <link rel="apple-touch-icon" href="brand/rune_app-icon_180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <title>Rune: Model transformations without brittle graph scripts.</title>
 <style>:root{--bg:#FFFFFF;--card:#F5F5F7;--codebg:#1D1D1F;--ink:#1D1D1F;--ink-2:#515154;--ink-3:#86868B;
-  --accent:#B4531A;--accent-2:#8E3E11;--del:#C0392B;--hair:rgba(0,0,0,.09);--hair-2:rgba(0,0,0,.18);--inline-code:rgba(0,0,0,.06);
-  --code-txt:#F5F5F7;--code-c:#9A9A9F;--code-k:#F0A36B;--sel:rgba(180,83,26,.18);
-  --vline:linear-gradient(to bottom,rgba(180,83,26,.75) 0,rgba(180,83,26,.45) 35%,rgba(29,29,31,.22) 70%,rgba(29,29,31,0) 100%);
-  --nd-fill:#FFFFFF;--nd-dead-fill:#F5F5F7;--nd-init-fill:#F5F5F7;--nd-new-fill:rgba(180,83,26,.12);--nd-init-stroke:rgba(0,0,0,.25);--nd-port-stroke:rgba(0,0,0,.35);
+  --accent:#C2410C;--accent-2:#9A3412;--del:#C0392B;--hair:rgba(0,0,0,.09);--hair-2:rgba(0,0,0,.18);--inline-code:rgba(0,0,0,.06);
+  --code-txt:#F5F5F7;--code-c:#9A9A9F;--code-k:#F0A36B;--sel:rgba(194,65,12,.18);
+  --vline:linear-gradient(to bottom,rgba(194,65,12,.75) 0,rgba(194,65,12,.45) 35%,rgba(29,29,31,.22) 70%,rgba(29,29,31,0) 100%);
+  --nd-fill:#FFFFFF;--nd-dead-fill:#F5F5F7;--nd-init-fill:#F5F5F7;--nd-new-fill:rgba(194,65,12,.12);--nd-init-stroke:rgba(0,0,0,.25);--nd-port-stroke:rgba(0,0,0,.35);
   --edge:#8A8A8E;--edge-dead:#C9C9CE;--mk-base:#8A8A8E;--mk-dead:#C9C9CE;--svg-txt:#1D1D1F;--nm:#515154;--t-dead:#A0A0A5;--t-port:#515154;
-  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;--sans:"Inter",-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;--disp:"Space Grotesk","Inter",system-ui,sans-serif;--serif:var(--sans)}
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;--sans:"Space Grotesk",-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;--disp:var(--sans);--serif:var(--sans)}
 :root[data-theme="dark"]{
     --bg:#0B0B0D; --card:#141417; --codebg:#0E0E12; --paper:#0B0B0D;
     --hair:rgba(255,255,255,.09); --hair-2:rgba(255,255,255,.17);
     --ink:#ECEAE4; --ink-2:#B4B4BB; --ink-3:#A6A6B0;
-    --accent:#F5641E; --accent-2:#FF7F3C; --del:#E5484D;
-    --sel:rgba(245,100,30,.3);
+    --accent:#FF5A1F; --accent-2:#FF7A45; --del:#E5484D;
+    --sel:rgba(255,90,31,.3);
     --nav-bg:rgba(11,11,13,.72);
-    --glow:rgba(245,100,30,.20); --flame-glow:rgba(245,100,30,.75);
+    --glow:rgba(255,90,31,.20); --flame-glow:rgba(255,90,31,.75);
     --code-txt:#ECE3CF; --code-c:#90909A; --code-k:#F5975A; --pre-hair:rgba(255,255,255,.08);
     --inline-code:rgba(255,255,255,.06);
     --nd-fill:#1C1C21; --nd-dead-fill:#141417; --nd-init-fill:#16161A;
     --nd-port-stroke:rgba(255,255,255,.32); --nd-init-stroke:rgba(255,255,255,.28);
-    --nd-new-fill:rgba(245,100,30,.16);
+    --nd-new-fill:rgba(255,90,31,.16);
     --svg-txt:#ECEAE4; --nm:#C2C2CA; --t-dead:#A6A6B0; --t-port:#C8C8D0;
     --edge:rgba(255,255,255,.34); --edge-dead:rgba(255,255,255,.16);
     --mk-base:rgba(255,255,255,.34); --mk-dead:rgba(255,255,255,.22);
-    --net-line:245,100,30; --net-dot:245,100,30;
+    --net-line:255,90,31; --net-dot:255,90,31;
   }
   svg text{font-family:var(--mono);font-size:10.5px;fill:var(--svg-txt)}
   svg.chart text{font-size:12.5px}
@@ -83,7 +83,7 @@
   .top .wrap{display:flex;align-items:center;justify-content:flex-end;gap:26px;height:56px}
   .top .logo{font-family:var(--mono);font-weight:700;color:var(--ink);font-size:1rem;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
   .rmark{height:1.15em;width:auto;color:var(--accent)}
-  .top a.nl{font-family:var(--mono);font-size:.78rem;color:var(--ink-2)}
+  .top a.nl,.top span.nl{font-family:var(--mono);font-size:.78rem;color:var(--ink-2)}
   .top a.nl:hover{color:var(--ink)}
   .top .home{font-family:var(--mono);font-size:.78rem;color:var(--ink-3);margin-right:auto}
   .top .home:hover{color:var(--ink)}
@@ -131,12 +131,12 @@
   #hero .vl::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:3px;background:var(--accent)}
   .h1{font-size:clamp(64px,9vw,136px);line-height:.95;margin:0;letter-spacing:-.04em;color:var(--accent);font-weight:800;display:flex;align-items:center;gap:.18em}
   .hmark{height:.9em;width:auto;color:var(--accent);flex:none}
-  .hlogo img{height:clamp(130px,15vw,220px);width:auto;max-width:100%}
+  .hlogo img{height:clamp(80px,8.5vw,132px);width:auto;max-width:100%}
   .logo-d{display:none!important}
   :root[data-theme="dark"] .logo-l{display:none!important}
   :root[data-theme="dark"] .logo-d{display:inline-block!important}
   .tag{font-family:var(--disp);font-size:clamp(28px,3vw,46px);font-weight:700;line-height:1.05;margin:22px 0 18px;letter-spacing:-.03em;color:var(--ink)}
-  .sub{font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.5;color:var(--ink);max-width:56ch;margin:0;font-weight:500;overflow-wrap:break-word}
+  .sub{font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.6;color:var(--ink-2);max-width:56ch;margin:0 0 .6em;font-weight:400;overflow-wrap:break-word}
   .sub b{font-weight:700;color:var(--ink)}
   .sub b.k,.sub .hl{color:var(--accent)}
   .ctas{display:flex;gap:22px;align-items:center;margin:34px 0 0}
@@ -397,7 +397,7 @@
   .dv .n.port rect{fill:transparent;stroke-dasharray:4 3}
   .dv .cand{opacity:0;transition:opacity .4s}
   .dv .cand.show{opacity:1}
-  .dv .cand rect{fill:rgba(180,83,26,.06);stroke:var(--accent);stroke-dasharray:5 4;stroke-width:1.4}
+  .dv .cand rect{fill:rgba(194,65,12,.06);stroke:var(--accent);stroke-dasharray:5 4;stroke-width:1.4}
   .dv .cand.bad rect{stroke:#C0392B;fill:rgba(192,57,43,.06)}
   .dv .cand text{fill:var(--ink-2)}
   .dv .xmark{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.5);transition:opacity .3s,transform .35s cubic-bezier(.2,1.5,.4,1)}
@@ -415,9 +415,9 @@
   .dv .card-lab.show{opacity:1}
   .dv .cap{font-size:13px;fill:var(--ink-2)}
   .dv .l.gone{opacity:.15}
-  @keyframes pulse{0%{filter:drop-shadow(0 0 0 rgba(180,83,26,0))}40%{filter:drop-shadow(0 0 10px rgba(180,83,26,.5))}100%{filter:drop-shadow(0 0 0 rgba(180,83,26,0))}}
+  @keyframes pulse{0%{filter:drop-shadow(0 0 0 rgba(194,65,12,0))}40%{filter:drop-shadow(0 0 10px rgba(194,65,12,.5))}100%{filter:drop-shadow(0 0 0 rgba(194,65,12,0))}}
   :root[data-theme="dark"] .icmd{background:#1C1C21;border:1px solid var(--hair-2)}
-  :root[data-theme="dark"]{--vline:linear-gradient(to bottom,rgba(245,100,30,.7) 0,rgba(245,100,30,.4) 35%,rgba(236,234,228,.18) 70%,rgba(236,234,228,0) 100%)}
+  :root[data-theme="dark"]{--vline:linear-gradient(to bottom,rgba(255,90,31,.7) 0,rgba(255,90,31,.4) 35%,rgba(236,234,228,.18) 70%,rgba(236,234,228,0) 100%)}
   /* a hairline between the words and the picture */
   footer{padding:70px 0 70px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:.8rem;color:var(--ink-3);text-align:center}
   footer a{margin:0 12px;color:var(--ink-2)}
@@ -541,9 +541,9 @@
 
 <section id="hero"><div class="wrap">
   <div class="vl">
-    <h1 class="h1 hlogo"><img class="logo-l" src="brand/rune_full_on-light.svg" alt="Rune"><img class="logo-d" src="brand/rune_full_on-dark.svg" alt="Rune"></h1>
+    <h1 class="h1 hlogo"><img class="logo-l" src="brand/rune_wordmark_on-light.svg" alt="Rune"><img class="logo-d" src="brand/rune_wordmark_on-dark.svg" alt="Rune"></h1>
     <p class="tag">Model transformations without brittle graph scripts.</p>
-    <p class="sub">Rune is a <b>powerful graph rewrite system</b> for ONNX, TFLite and torch.export models.</p><p class="sub">With <b>simple, auditable rules</b>, Rune finds <b>every match site</b> in the model, applies replacements, <b>verifies the result</b> against the original and provides <b>evidence</b>.</p>
+    <p class="sub">Rune is a powerful graph rewrite system for ONNX, TFLite and torch.export models.</p><p class="sub">With simple, auditable rules, Rune finds every match site in the model, applies replacements, verifies the result against the original and provides evidence.</p>
     <div class="install" id="install">
       <div class="itabs"><button class="on" data-t="pip">pip</button><button data-t="uv">uv</button><button data-t="git">from source</button></div>
       <pre class="icmd" data-t="pip"><span class="p">$</span> pip install byteinfer-rune<button class="copy" aria-label="copy">copy</button></pre>
@@ -5096,12 +5096,14 @@ new MutationObserver(function(){paint();}).observe(document.documentElement,{att
 </script>
 <!-- LAUNCH GATE -->
 <style>
-.install.soon{position:relative;opacity:.55}
+.install.soon{position:relative}
+.install.soon .copy{opacity:.45}
+.install.soon .itabs button{color:var(--ink-2)}
 .install.soon .itabs button,.install.soon .copy{pointer-events:none}
 .install.soon::after{content:"Available on launch day";position:absolute;top:-11px;right:12px;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--bg);padding:3px 8px;border:1px solid var(--accent);border-radius:999px}
-.soon-link{opacity:.55;cursor:default;text-decoration:none}
+.soon-link{cursor:default;text-decoration:none}
 a[href^="whitepaper"]{display:none}
-.soon-link::after{content:" · soon";font-family:var(--mono);font-size:.8em;color:var(--ink-3)}
+.soon-link::after{content:" · soon";font-family:var(--mono);font-size:.8em;color:var(--ink-2)}
 </style>
 <script>
 (function(){

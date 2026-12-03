@@ -1,7 +1,7 @@
 // ByteInfer.ai — Animations & Interactions
 
 // Theme-aware network colors (rgb triples from CSS vars, cached; refreshed on toggle)
-const NET = { line: '150,88,42', dot: '180,83,26' };
+const NET = { line: '150,88,42', dot: '194,65,12' };
 function readNet() {
     const s = getComputedStyle(document.documentElement);
     const l = (s.getPropertyValue('--net-line') || '').trim();
